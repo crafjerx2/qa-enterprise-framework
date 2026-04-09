@@ -1,0 +1,24 @@
+# Build results
+bin/
+obj/
+*.user
+*.suo
+
+# Visual Studio
+.vs/
+*.ncb
+*.sdf
+
+# Test results
+TestResults/
+reports/
+logs/
+*.trx
+
+# NuGet
+packages/
+*.nupkg
+
+# Environment files
+.env
+appsettings.local.json

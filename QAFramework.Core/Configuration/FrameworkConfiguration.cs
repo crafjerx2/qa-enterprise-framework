@@ -47,6 +47,4 @@
         public string ReportName { get; set; } = "QA Framework Report";
     }
 
-
-
-    }
+}

@@ -16,9 +16,9 @@ namespace QAFramework.Core.Pages
     /// </summary>
     public abstract class BasePage
     {
-        private readonly IWebDriver Driver;
-        private readonly WebDriverWait Wait;
-        private readonly int _explicitWaitSeconds;
+        protected readonly IWebDriver Driver;
+        protected readonly WebDriverWait Wait;
+        protected readonly int _explicitWaitSeconds;
 
         public BasePage()
         {

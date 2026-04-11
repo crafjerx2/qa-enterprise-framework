@@ -15,7 +15,7 @@ namespace QAFramework.Tests.UI.tests
     /// </summary>
     [TestFixture]
     [Category("Smoke")]
-    public class LoginTest : BaseTest
+    public class LoginTests : BaseTest
     {
         private LoginPage _loginPage = null!;
         private string _validUsername = null!;
@@ -38,9 +38,11 @@ namespace QAFramework.Tests.UI.tests
         public void LoginPage_ShouldLoad_Successfully()
         {
             // Arrange & Act
+            LogStep("Opening login page");
             _loginPage.Open();
 
             // Assert
+            LogStep("Verifying page is loaded");
             Assert.Multiple(() =>
             {
                 Assert.That(_loginPage.IsLoaded(),
@@ -56,12 +58,15 @@ namespace QAFramework.Tests.UI.tests
         public void Login_WithValidCredentials_ShouldSucceed()
         {
             // Arrange
+            LogStep("Opening login page");
             _loginPage.Open();
 
             // Act
+            LogStep($"Logging in with username: {_validUsername}");
             _loginPage.LoginWith(_validUsername, _validPassword);
 
             // Assert
+            LogStep("Verifying redirect to inventory page");
             Assert.That(_loginPage.CurrentUrl,
                 Does.Contain("inventory"),
                 "Should redirect to inventory page after login");
@@ -72,12 +77,15 @@ namespace QAFramework.Tests.UI.tests
         public void Login_WithInvalidCredentials_ShouldShowError()
         {
             // Arrange
+            LogStep("Opening login page");
             _loginPage.Open();
 
             // Act
+            LogStep("Attempting login with wrong credentials");
             _loginPage.LoginWith("wrong_user", "wrong_password");
 
             // Assert
+            LogStep("Verifying error message is displayed");
             Assert.Multiple(() =>
             {
                 Assert.That(_loginPage.HasError(),
@@ -93,14 +101,31 @@ namespace QAFramework.Tests.UI.tests
         public void Login_WithEmptyUsername_ShouldShowError()
         {
             // Arrange
+            LogStep("Opening login page");
             _loginPage.Open();
 
             // Act
+            LogStep("Attempting login with empty username");
             _loginPage.LoginWith("", _validPassword);
 
             // Assert
+            LogStep("Verifying error is shown");
             Assert.That(_loginPage.HasError(),
                 Is.True, "Error should show for empty username");
+        }
+
+        [Test]
+        [Description("THIS TEST FAILS ON PURPOSE - to show screenshot on failure")]
+        [Category("Demo")]
+        public void Login_FailingTest_ShouldCaptureScreenshot()
+        {
+            LogStep("Opening login page");
+            _loginPage.Open();
+
+            LogStep("This assertion will fail on purpose");
+            Assert.That(_loginPage.PageTitle,
+                Is.EqualTo("This will fail"),
+                "Intentional failure to demonstrate screenshot capture");
         }
     }
 }

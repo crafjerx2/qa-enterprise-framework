@@ -1,1 +1,10 @@
-<Solution />
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path=". .gitignore" />
+  </Folder>
+  <Project Path="QAFramework.Api/QAFramework.Api.csproj" />
+  <Project Path="QAFramework.Core/QAFramework.Core.csproj" />
+  <Project Path="QAFramework.Data/QAFramework.Data.csproj" />
+  <Project Path="QAFramework.Tests.Api/QAFramework.Tests.Api.csproj" />
+  <Project Path="QAFramework.Tests.UI/QAFramework.Tests.UI.csproj" />
+</Solution>
